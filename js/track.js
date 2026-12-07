@@ -3,7 +3,7 @@
   'use strict';
   const q = new URLSearchParams(location.search);
   if (!/github\.io$/.test(location.hostname) || q.has('at')) return;
-  const EP = 'https://130-61-142-180.sslip.io/sovga/e';
+  const EP = 'https://138-249-7-177.sslip.io/sovga/e';
   if (location.search) try { history.replaceState(null, '', location.pathname); } catch (e) {}
   const rid = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
   const sid = rid();
@@ -12,6 +12,7 @@
   const send = (ev, extra) => {
     try { fetch(EP, { method: 'POST', body: JSON.stringify(Object.assign({ ev, sid }, extra)), keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(() => {}); } catch (e) {}
   };
+
 
   async function device() {
     const ua = navigator.userAgent;
@@ -35,6 +36,7 @@
     return ua.slice(0, 100);
   }
 
+
   function app() {
     const ua = navigator.userAgent;
     if (window.TelegramWebviewProxy || window.TelegramWebview || /Telegram/i.test(ua)) return 'Telegram ichida';
@@ -48,6 +50,7 @@
     if (/Safari\//.test(ua)) return 'Safari';
     return 'Ilova ichidagi brauzer';
   }
+
 
   device().then(d => send('open', {
     k: q.get('k') || '', did, device: d, app: app(),
